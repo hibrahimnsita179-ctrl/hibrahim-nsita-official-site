@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "OwnerLock": {
+      "title": "OwnerLock",
+      "description": "Immutable singleton lock binding the single authorized owner UID and verified Gmail.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "ownerEmail": {
+          "type": "string",
+          "enum": ["hibrahimnsitaofficial@gmail.com"]
+        },
+        "lockedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "ownerEmail", "lockedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator identity bound to owner UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "email": {
+          "type": "string",
+          "enum": ["hibrahimnsitaofficial@gmail.com"]
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner"]
+        },
+        "claimedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "claimedAt"]
+    },
+    "SiteProfileConfig": {
+      "title": "SiteProfileConfig",
+      "description": "Editable public profile, vision, portrait, SEO, analytics, and general settings.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "brandWordmark": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "officialSignature": { "type": "string", "minLength": 5, "maxLength": 200 },
+        "tagline": { "type": "object" },
+        "visionStatement": { "type": "object" },
+        "location": { "type": "object" },
+        "contactEmail": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "domainUrl": { "type": "string", "maxLength": 250 },
+        "portrait": { "type": "object" },
+        "seoHome": { "type": "object" },
+        "analyticsSettings": { "type": "object" },
+        "siteSettings": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fullName",
+        "brandWordmark",
+        "officialSignature",
+        "tagline",
+        "visionStatement",
+        "location",
+        "contactEmail",
+        "portrait",
+        "updatedAt"
+      ]
+    },
+    "SiteBiographyConfig": {
+      "title": "SiteBiographyConfig",
+      "description": "Editable authentic biography introduction and chapters.",
+      "type": "object",
+      "properties": {
+        "lead": { "type": "object" },
+        "chapters": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lead", "chapters", "updatedAt"]
+    },
+    "SiteSocialsConfig": {
+      "title": "SiteSocialsConfig",
+      "description": "Editable official social links (YouTube, Facebook, WhatsApp optional).",
+      "type": "object",
+      "properties": {
+        "links": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["links", "updatedAt"]
+    },
+    "ProjectDocument": {
+      "title": "ProjectDocument",
+      "description": "Technological project managed in HIBRA ADMIN with draft/published visibility.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ecosystem": { "type": "string", "maxLength": 60 },
+        "platform": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "publishStatus": { "type": "string", "enum": ["draft", "published"] },
+        "maturity": { "type": "string", "enum": ["concept", "prototype", "active_development", "experimental"] },
+        "category": { "type": "object" },
+        "maturityLabel": { "type": "object" },
+        "shortSummary": { "type": "object" },
+        "presentation": { "type": "object" },
+        "objective": { "type": "object" },
+        "features": { "type": "array" },
+        "realProgress": { "type": "object" },
+        "futureEvolutions": { "type": "object" },
+        "screenshots": { "type": "array" },
+        "videos": { "type": "array" },
+        "schemaCategory": { "type": "string", "maxLength": 80 },
+        "operatingSystem": { "type": "string", "maxLength": 80 },
+        "orderIndex": { "type": "number" },
+        "ownerUid": { "type": "string", "minLength": 10, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "name",
+        "platform",
+        "publishStatus",
+        "maturity",
+        "shortSummary",
+        "presentation",
+        "objective",
+        "realProgress",
+        "ownerUid",
+        "updatedAt"
+      ]
+    },
+    "PublicationDocument": {
+      "title": "PublicationDocument",
+      "description": "Article, research note, innovative idea, tech analysis, or news item.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "category": { "type": "string", "enum": ["article", "idee-innovante", "recherche", "analyse-tech", "actualite"] },
+        "categoryLabel": { "type": "object" },
+        "title": { "type": "object" },
+        "summary": { "type": "object" },
+        "publishedAt": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "readingTimeMinutes": { "type": "number" },
+        "sections": { "type": "array" },
+        "coverImage": { "type": "object" },
+        "relatedProjectSlug": { "type": "string", "maxLength": 100 },
+        "ownerUid": { "type": "string", "minLength": 10, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "status",
+        "category",
+        "categoryLabel",
+        "title",
+        "summary",
+        "publishedAt",
+        "readingTimeMinutes",
+        "sections",
+        "ownerUid",
+        "updatedAt"
+      ]
+    },
+    "MediaAssetDocument": {
+      "title": "MediaAssetDocument",
+      "description": "Optimized photo reference (local asset, https URL, or compressed inline image <= 350KB).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "alt": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "usage": { "type": "string", "enum": ["portrait", "project", "publication", "gallery"] },
+        "src": { "type": "string", "minLength": 4, "maxLength": 480000 },
+        "sizeBytes": { "type": "number" },
+        "ownerUid": { "type": "string", "minLength": 10, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "alt", "usage", "src", "ownerUid", "createdAt"]
+    },
+    "ContactMessageDocument": {
+      "title": "ContactMessageDocument",
+      "description": "Visitor contact inquiry (create-only for visitors, read/manage-only for owner).",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "senderEmail": { "type": "string", "minLength": 5, "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 4000 },
+        "recipientEmail": { "type": "string", "enum": ["hibrahimnsitaofficial@gmail.com"] },
+        "status": { "type": "string", "enum": ["unread", "read", "archived"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderName", "senderEmail", "subject", "message", "recipientEmail", "status", "submittedAt"]
+    },
+    "DailyAnalyticsDocument": {
+      "title": "DailyAnalyticsDocument",
+      "description": "Privacy-friendly aggregate daily visit counters (no PII, no cookies).",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "ownerEmail": { "type": "string", "enum": ["hibrahimnsitaofficial@gmail.com"] },
+        "totalVisits": { "type": "number" },
+        "pageCounts": { "type": "object" },
+        "sourceCounts": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "ownerEmail", "totalVisits", "pageCounts", "sourceCounts", "updatedAt"]
+    },
+    "BackupSnapshotDocument": {
+      "title": "BackupSnapshotDocument",
+      "description": "Owner-only snapshot backup of site configuration, biography, projects, and publications.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "ownerUid": { "type": "string", "minLength": 10, "maxLength": 128 },
+        "payload": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "ownerUid", "payload", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/system/{docId}": {
+      "schema": { "$ref": "#/entities/OwnerLock" },
+      "description": "Singleton immutable owner UID lock (/system/owner_lock)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Single authorized owner record keyed by Firebase Auth UID."
+    },
+    "/site_content/{docId}": {
+      "schema": { "$ref": "#/entities/SiteProfileConfig" },
+      "description": "Publicly readable site profile, biography, and social configuration; writable only by verified owner UID."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectDocument" },
+      "description": "Technological projects; visitors read published items only, owner manages drafts and published items."
+    },
+    "/publications/{pubId}": {
+      "schema": { "$ref": "#/entities/PublicationDocument" },
+      "description": "Publications and news; visitors read published items only, owner manages drafts and published items."
+    },
+    "/media_assets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAssetDocument" },
+      "description": "Managed photos and media entries owned by the administrator."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessageDocument" },
+      "description": "Visitor contact submissions; write-only create for visitors, private read/update/delete for owner only."
+    },
+    "/analytics_daily/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyAnalyticsDocument" },
+      "description": "Privacy-friendly aggregate daily counters; write-increment for visits, read-only for owner."
+    },
+    "/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupSnapshotDocument" },
+      "description": "Owner-only site backup snapshots for restoration."
+    }
+  }
+}

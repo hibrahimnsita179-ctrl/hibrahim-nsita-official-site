@@ -1,0 +1,8 @@
+# robots.txt — Site officiel de Hibrahim Nsita
+# Remplacez l'URL du Sitemap ci-dessous par votre domaine définitif après déploiement.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://hibrahim-nsita.web.app/sitemap.xml

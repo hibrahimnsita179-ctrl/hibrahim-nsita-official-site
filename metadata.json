@@ -1,0 +1,6 @@
+{
+  "name": "Hibrahim Nsita — Site Officiel",
+  "description": "Site personnel officiel de Hibrahim Nsita : créateur, développeur, innovateur technologique et enseignant basé à Kinshasa, République démocratique du Congo. Projets Android, IA, biologie médicale et publications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
