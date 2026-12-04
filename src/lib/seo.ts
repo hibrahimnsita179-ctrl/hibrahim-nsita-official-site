@@ -1,5 +1,6 @@
 import {useEffect} from 'react';
 import {siteConfig as defaultSiteConfig} from '../data/siteConfig';
+import {getBasePath} from './assets';
 import type {Locale, Project, Publication, SiteConfig} from '../types/content';
 
 export interface RouteSeoMeta {
@@ -39,9 +40,9 @@ function resolveOrigin(config: SiteConfig): string {
     return config.domainUrl.replace(/\/+$/, '');
   }
   if (typeof window !== 'undefined') {
-    return window.location.origin;
+    return `${window.location.origin}${getBasePath()}`;
   }
-  return '';
+  return getBasePath();
 }
 
 function resolveAssetUrl(origin: string, src: string): string {
@@ -49,7 +50,12 @@ function resolveAssetUrl(origin: string, src: string): string {
   if (src.startsWith('http://') || src.startsWith('https://') || src.startsWith('data:')) {
     return src;
   }
-  return `${origin}${src}`;
+  const basePath = getBasePath();
+  let cleanSrc = src.startsWith('/') ? src : `/${src}`;
+  if (basePath && origin.endsWith(basePath) && cleanSrc.startsWith(`${basePath}/`)) {
+    cleanSrc = cleanSrc.slice(basePath.length);
+  }
+  return `${origin}${cleanSrc}`;
 }
 
 export function usePageSeo(meta: RouteSeoMeta, locale: Locale) {

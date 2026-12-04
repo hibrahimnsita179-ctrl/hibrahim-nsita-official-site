@@ -16,6 +16,7 @@ import {
   Upload,
 } from 'lucide-react';
 import {formatAdminError} from '../../lib/firebase';
+import {resolvePublicAssetUrl} from '../../lib/assets';
 import {
   compressImageToDataUrl,
   deleteMediaAssetAdmin,
@@ -480,7 +481,7 @@ export function ProfileModule({
           </h3>
           <div className="aspect-[4/5] w-full rounded-xl overflow-hidden border border-[#E2E4E0] bg-[#F1F1EE]">
             <img
-              src={portraitSrc}
+              src={resolvePublicAssetUrl(portraitSrc)}
               alt={portraitAltFr}
               className="w-full h-full object-cover object-top"
             />
@@ -1054,7 +1055,7 @@ export function PhotosModule({
               >
                 <div className="aspect-[4/3] bg-[#F1F1EE]">
                   <img
-                    src={asset.src}
+                    src={resolvePublicAssetUrl(asset.src)}
                     alt={asset.alt}
                     className="w-full h-full object-cover object-top"
                   />
@@ -1116,7 +1117,7 @@ export function PhotosModule({
             >
               <div className="aspect-[4/3] bg-[#F1F1EE]">
                 <img
-                  src={item.src}
+                  src={resolvePublicAssetUrl(item.src)}
                   alt={item.alt}
                   className="w-full h-full object-cover object-top"
                 />

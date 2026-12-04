@@ -26,8 +26,8 @@ export const siteConfig: SiteConfig = {
     en: 'Kinshasa, Democratic Republic of the Congo',
   },
   countryCode: 'CD',
-  // Renseignez l'URL définitive complète (sans barre oblique finale) dès que le domaine sera connu
-  domainUrl: '',
+  // URL publique officielle sur GitHub Pages
+  domainUrl: 'https://hibrahimnsita179-ctrl.github.io/hibrahim-nsita-official-site',
   // Adresse e-mail professionnelle officielle
   contactEmail: 'hibrahimnsitaofficial@gmail.com',
   // Optionnel (0 USD) : laissez vide pour utiliser l'envoi par messagerie / copie formatée,

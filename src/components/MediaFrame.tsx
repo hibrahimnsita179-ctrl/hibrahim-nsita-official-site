@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {Image as ImageIcon} from 'lucide-react';
+import {resolvePublicAssetUrl} from '../lib/assets';
 
 interface MediaFrameProps {
   src: string;
@@ -21,8 +22,9 @@ export function MediaFrame({
   className = '',
 }: MediaFrameProps) {
   const [hasError, setHasError] = useState(false);
+  const resolvedSrc = resolvePublicAssetUrl(src);
 
-  if (hasError || !src) {
+  if (hasError || !resolvedSrc) {
     return (
       <div
         className={`${aspectClass} w-full rounded-xl border border-[#E2E4E0] bg-[#F1F1EE] flex flex-col items-center justify-center p-6 text-center ${className}`}
@@ -38,7 +40,7 @@ export function MediaFrame({
   return (
     <div className={`${aspectClass} w-full overflow-hidden rounded-xl border border-[#E2E4E0] bg-[#F1F1EE] ${className}`}>
       <img
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         referrerPolicy="no-referrer"
         loading={priority ? 'eager' : 'lazy'}

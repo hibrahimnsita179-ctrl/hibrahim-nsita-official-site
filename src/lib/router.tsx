@@ -8,6 +8,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
+import {getBasePath} from './assets';
 
 interface RouterContextValue {
   pathname: string;
@@ -16,21 +17,33 @@ interface RouterContextValue {
 
 const RouterContext = createContext<RouterContextValue | null>(null);
 
-function normalizePath(path: string): string {
-  if (!path || path === '/') return '/';
-  const cleaned = path.replace(/\/+$/, '');
+function normalizeRoutePath(path: string): string {
+  const basePath = getBasePath();
+  let route = path || '/';
+  if (basePath && (route === basePath || route.startsWith(`${basePath}/`))) {
+    route = route.slice(basePath.length) || '/';
+  }
+  if (!route || route === '/') return '/';
+  const cleaned = route.replace(/\/+$/, '');
   return cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+}
+
+export function withBasePath(route: string): string {
+  const normalized = normalizeRoutePath(route);
+  const basePath = getBasePath();
+  if (!basePath) return normalized;
+  return normalized === '/' ? `${basePath}/` : `${basePath}${normalized}`;
 }
 
 export function RouterProvider({children}: {children: ReactNode}) {
   const [pathname, setPathname] = useState<string>(() => {
     if (typeof window === 'undefined') return '/';
-    return normalizePath(window.location.pathname);
+    return normalizeRoutePath(window.location.pathname);
   });
 
   useEffect(() => {
     const handlePopState = () => {
-      setPathname(normalizePath(window.location.pathname));
+      setPathname(normalizeRoutePath(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -38,12 +51,12 @@ export function RouterProvider({children}: {children: ReactNode}) {
 
   const navigate = useCallback(
     (to: string) => {
-      const target = normalizePath(to);
+      const target = normalizeRoutePath(to);
       if (target === pathname) {
         window.scrollTo({top: 0, behavior: 'smooth'});
         return;
       }
-      window.history.pushState({}, '', target);
+      window.history.pushState({}, '', withBasePath(target));
       setPathname(target);
       window.scrollTo({top: 0, behavior: 'instant' as ScrollBehavior});
     },
@@ -87,7 +100,7 @@ export function Link({to, onClick, children, ...rest}: LinkProps) {
   };
 
   return (
-    <a href={to} onClick={handleClick} {...rest}>
+    <a href={withBasePath(to)} onClick={handleClick} {...rest}>
       {children}
     </a>
   );

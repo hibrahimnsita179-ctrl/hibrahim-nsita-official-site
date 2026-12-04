@@ -119,7 +119,7 @@ export function SiteDataProvider({children}: {children: ReactNode}) {
           tagline: p.tagline || mergedConfig.tagline,
           visionStatement: p.visionStatement || mergedConfig.visionStatement,
           location: p.location || mergedConfig.location,
-          domainUrl: p.domainUrl ?? mergedConfig.domainUrl,
+          domainUrl: p.domainUrl || mergedConfig.domainUrl,
           contactEmail: p.contactEmail || mergedConfig.contactEmail,
           portrait: p.portrait || mergedConfig.portrait,
           seoHome: p.seoHome,
